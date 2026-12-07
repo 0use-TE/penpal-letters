@@ -3,13 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>朋子的信</title>
-<meta http-equiv="refresh" content="0; url=2026/">
-<link rel="canonical" href="2026/">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ffd84d;color:#24308c;font:17px/1.6 "Noto Serif SC",serif}</style>
+<title>朋子的信箱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm and playful, the front door to every year's letter
+   IDEA a mailbox slot: each year's envelope stacked in a pile, newest on top with a "new" sticker
+   PICTURE the envelopes themselves, drawn like her stitched blue envelope, one per year
+   COLOUR ribbon-yellow ground, cream envelopes with blue stitching, navy ink, pink accent
+   TYPE Ma Shan Zheng for handwriting + Noto Serif SC
+   LAYOUT one centred column: title with hedgehog and cat, then the pile of envelopes; same on phone and desktop */
+:root{color-scheme:light;--bg:#ffd84d;--bg2:#ffc935;--pen:#24308c;--soft:#6a6f86;--pink:#ff6b8b}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(circle at 20% 15%,#ffe783 0,transparent 45%),radial-gradient(circle at 85% 90%,var(--bg2) 0,transparent 50%),var(--bg);background-attachment:fixed;color:var(--pen);font:17px/1.7 "Noto Serif SC","Songti SC","SimSun",serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.hand{font-family:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi",cursive;font-weight:400}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sky svg{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);opacity:.9;animation:drift var(--t,8s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes drift{from{transform:translate(0,0) rotate(var(--r0,-10deg))}to{transform:translate(var(--dx,12px),var(--dy,-18px)) rotate(var(--r1,12deg))}}
+main{position:relative;max-width:520px;margin:0 auto;padding:48px 16px 64px;text-align:center}
+.pals{display:flex;justify-content:center;align-items:flex-end;gap:10px;height:76px}
+.pals svg{width:72px;height:72px;animation:hop 1.8s ease-in-out infinite}
+.pals svg:last-child{animation-delay:.9s}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px) rotate(-4deg)}}
+h1{margin:8px 0 6px;font-size:clamp(42px,12vw,60px);line-height:1.1;text-shadow:3px 3px 0 #fff}
+.sub{display:inline-block;margin:0;padding:4px 16px;border-radius:20px;background:#fff;font-size:15px;transform:rotate(-2deg);box-shadow:2px 3px 0 rgba(36,48,140,.15)}
+.pile{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:0}
+.pile li{position:relative;margin-top:-18px}
+.pile li:first-child{margin-top:0;z-index:5}
+.pile li:nth-child(2){z-index:4}.pile li:nth-child(3){z-index:3}.pile li:nth-child(4){z-index:2}
+.card{display:block;position:relative;width:min(100%,440px);margin:0 auto;aspect-ratio:600/360;transform:rotate(var(--r,0deg));transition:transform .25s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(6px 8px 0 rgba(36,48,140,.18));color:inherit;text-decoration:none;animation:land .7s var(--d,0ms) cubic-bezier(.2,.8,.3,1.3) backwards}
+.card svg{display:block;width:100%;height:100%}
+.card:hover,.card:focus-visible{transform:rotate(0deg) translateY(-8px) scale(1.02)}
+.card:focus-visible{outline:3px solid var(--pen);outline-offset:6px;border-radius:10px}
+.card.go{transform:translateY(-40px) scale(1.06) rotate(0deg);transition-duration:.4s}
+@keyframes land{from{opacity:0;transform:translateY(-60px) rotate(calc(var(--r,0deg) - 10deg))}to{opacity:1;transform:rotate(var(--r,0deg))}}
+.badge{position:absolute;top:-12px;right:6%;padding:2px 14px;border-radius:14px;background:var(--pink);color:#fff;font-size:15px;font-weight:600;transform:rotate(8deg);box-shadow:0 3px 0 #d94a6b;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:rotate(8deg) scale(1.1)}}
+.hint{margin:28px 0 0;font-size:15px;color:var(--soft)}
+footer{margin-top:36px;font-size:13px;color:var(--soft)}
+footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){.sky svg,.pals svg,.badge,.card{animation:none}.card{transition:none}}
+</style>
 </head>
 <body>
-<p>正在打开今年的信… <a href="2026/">点这里</a></p>
-<script>location.replace('2026/' + location.hash);</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 20 10"><path d="M0 5 Q10 -3 20 5 Q10 13 0 5Z" fill="currentColor"/></symbol>
+    <symbol id="sprig" viewBox="0 0 100 100">
+      <path d="M8 92 Q40 60 92 10" fill="none" stroke="currentColor" stroke-width="2"/>
+      <use href="#leaf" x="22" y="64" width="20" height="10" transform="rotate(-70 32 69)"/>
+      <use href="#leaf" x="30" y="72" width="20" height="10" transform="rotate(10 40 77)"/>
+      <use href="#leaf" x="44" y="44" width="18" height="9" transform="rotate(-75 53 48)"/>
+      <use href="#leaf" x="52" y="54" width="18" height="9" transform="rotate(5 61 58)"/>
+      <use href="#leaf" x="64" y="26" width="16" height="8" transform="rotate(-80 72 30)"/>
+      <use href="#leaf" x="72" y="34" width="16" height="8" transform="rotate(0 80 38)"/>
+      <circle cx="92" cy="10" r="4" fill="currentColor"/>
+    </symbol>
+    <symbol id="hog" viewBox="0 0 64 62">
+      <g id="hogSpikes" fill="#8b5e3c" stroke="#8b5e3c" stroke-width="3" stroke-linejoin="round"></g>
+      <circle cx="32" cy="32" r="22" fill="#9c6b47"/>
+      <ellipse cx="24" cy="56" rx="6" ry="4" fill="#7d5235"/><ellipse cx="40" cy="56" rx="6" ry="4" fill="#7d5235"/>
+      <circle cx="17" cy="25" r="4.5" fill="#f7e1c1"/><circle cx="47" cy="25" r="4.5" fill="#f7e1c1"/>
+      <circle cx="17" cy="25" r="2.2" fill="#f5b5bd"/><circle cx="47" cy="25" r="2.2" fill="#f5b5bd"/>
+      <ellipse cx="32" cy="39" rx="18" ry="15" fill="#f7e1c1"/>
+      <path d="M22 26 Q32 20 42 26 Q32 30 22 26Z" fill="#f7e1c1"/>
+      <ellipse cx="24.5" cy="37" rx="4.2" ry="5.2" fill="#2a2230"/><ellipse cx="39.5" cy="37" rx="4.2" ry="5.2" fill="#2a2230"/>
+      <circle cx="26" cy="35" r="1.8" fill="#fff"/><circle cx="41" cy="35" r="1.8" fill="#fff"/>
+      <circle cx="23.3" cy="39.5" r=".9" fill="#fff"/><circle cx="38.3" cy="39.5" r=".9" fill="#fff"/>
+      <ellipse cx="18" cy="44" rx="4" ry="2.5" fill="#ff9aa8" opacity=".75"/><ellipse cx="46" cy="44" rx="4" ry="2.5" fill="#ff9aa8" opacity=".75"/>
+      <ellipse cx="32" cy="43" rx="2.8" ry="2.1" fill="#3a2a2a"/>
+      <path d="M29.5 46.5 q1.3 1.6 2.5 0 q1.2 1.6 2.5 0" fill="none" stroke="#8a5a36" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cat" viewBox="0 0 64 60">
+      <path d="M9 30 Q4 8 11 4 Q20 7 27 17Z" fill="#e0a86e"/><path d="M55 30 Q60 8 53 4 Q44 7 37 17Z" fill="#e0a86e"/>
+      <path d="M12 22 Q10 11 13 8 Q19 11 22 16Z" fill="#ffc2c8"/><path d="M52 22 Q54 11 51 8 Q45 11 42 16Z" fill="#ffc2c8"/>
+      <ellipse cx="11" cy="43" rx="8" ry="7" fill="#f2cc9c"/><ellipse cx="53" cy="43" rx="8" ry="7" fill="#f2cc9c"/>
+      <ellipse cx="32" cy="37" rx="24" ry="21" fill="#f2cc9c"/>
+      <path d="M25 18 Q29 8 32 16 Q35 8 39 18Z" fill="#f2cc9c"/>
+      <path d="M28 20 q1 4 0 7 M32 19 v8 M36 20 q-1 4 0 7" stroke="#d3955a" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <ellipse cx="22" cy="38" rx="5.6" ry="6.6" fill="#3a8a63"/><ellipse cx="42" cy="38" rx="5.6" ry="6.6" fill="#3a8a63"/>
+      <ellipse cx="22" cy="38.5" rx="3.4" ry="4.6" fill="#1f2a24"/><ellipse cx="42" cy="38.5" rx="3.4" ry="4.6" fill="#1f2a24"/>
+      <circle cx="24" cy="35.5" r="2" fill="#fff"/><circle cx="44" cy="35.5" r="2" fill="#fff"/>
+      <circle cx="20.5" cy="41" r="1" fill="#fff"/><circle cx="40.5" cy="41" r="1" fill="#fff"/>
+      <ellipse cx="14.5" cy="46" rx="4.5" ry="2.8" fill="#ff9aa8" opacity=".75"/><ellipse cx="49.5" cy="46" rx="4.5" ry="2.8" fill="#ff9aa8" opacity=".75"/>
+      <path d="M30.3 44 h3.4 l-1.7 2z" fill="#ff8a9c"/>
+      <path d="M28 47.5 q2 2.6 4 0 q2 2.6 4 0" stroke="#8a5a36" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M3 44 l8 1 M4 49 l8 -1.5 M61 44 l-8 1 M60 49 l-8 -1.5" stroke="#c89a6a" stroke-width="1.1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="fish" viewBox="0 0 40 20"><path d="M2 10 Q14 0 28 10 Q14 20 2 10Z" fill="#3a5a9c"/><path d="M27 10 L38 3 L38 17Z" fill="#3a5a9c"/><circle cx="9" cy="9" r="1.6" fill="#fff"/><path d="M14 6 v8 M18 6 v8" stroke="#8fb0e2" stroke-width="1.2"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 22"><path d="M12 21 C-6 9 4 -2 12 5 C20 -2 30 9 12 21Z" fill="#ff6b8b"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 1 L15 9 L23 9 L16.5 14 L19 22 L12 17 L5 22 L7.5 14 L1 9 L9 9Z" fill="#fff" stroke="#24308c" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="5" fill="#24308c"/><circle cx="5" cy="9" r="2.6" fill="#24308c"/><circle cx="10" cy="5" r="2.6" fill="#24308c"/><circle cx="15" cy="5" r="2.6" fill="#24308c"/><circle cx="20" cy="9" r="2.6" fill="#24308c"/></symbol>
+    <pattern id="xs" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M2 2 L6 6 M6 2 L2 6" stroke="#4f74bf" stroke-width="1.1" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="wv" width="14" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 6 Q3.5 0 7 6 Q10.5 0 14 6" fill="none" stroke="#8fb0e2" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+</svg>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<main>
+  <div class="pals" aria-hidden="true"><svg><use href="#hog"/></svg><svg><use href="#cat"/></svg></div>
+  <h1 class="hand">朋子的信箱</h1>
+  <p class="sub">每一年写给朋子的信，都放在这里</p>
+  <ul class="pile" id="pile"></ul>
+  <p class="hint">点一个信封，打开那一年的信 ♥</p>
+  <footer>小王 写给 白井朋子 · <a href="https://github.com/0use-TE/penpal-letters">GitHub</a></footer>
+</main>
+<script>
+{
+  const spikes = [];
+  for (let a = -200; a <= 20; a += 20) {
+    const p = (deg, r) => { const t = deg * Math.PI / 180; return (32 + Math.cos(t) * r).toFixed(1) + ',' + (32 + Math.sin(t) * r).toFixed(1); };
+    spikes.push(`<polygon points="${p(a - 11, 19)} ${p(a, 29)} ${p(a + 11, 19)}"/>`);
+  }
+  document.getElementById('hogSpikes').innerHTML = spikes.join('');
+
+  const doodles = [['heart',7,12,26],['star',84,8,30],['fish',6,58,40],['paw',88,42,24],['star',14,88,22],['heart',90,76,22],['hog',80,90,46],['fish',46,3,30],['paw',3,34,22],['cat',4,74,38],['heart',60,96,18],['star',94,24,18]];
+  document.getElementById('sky').innerHTML = doodles.map(([id, x, y, s], i) =>
+    `<svg style="--x:${x}%;--y:${y}%;--s:${s}px;--t:${6 + (i % 4) * 1.5}s;--dl:${-i * 0.7}s;--dx:${i % 2 ? 14 : -12}px;--dy:${i % 3 ? -16 : 12}px;--r0:${-12 + i * 3}deg;--r1:${10 - i * 2}deg"><use href="#${id}"/></svg>`).join('');
+
+  const letters = [
+    {year: 2026, title: '给朋子的回信', note: '认识的第五年', href: '2026/', isNew: true},
+    {year: 2025, title: '给朋子的信', note: '认识的第四年', href: '2025/'}
+  ];
+  const env = l => `<svg viewBox="0 0 600 360" aria-hidden="true">
+    <rect width="600" height="360" rx="10" fill="#fbf6e6"/>
+    <path fill-rule="evenodd" fill="url(#xs)" d="M22 22H578V338H22Z M58 70H542V290H58Z"/>
+    <rect x="22" y="22" width="556" height="14" fill="url(#wv)"/>
+    <rect x="22" y="324" width="556" height="14" fill="url(#wv)"/>
+    <path d="M22 22 L58 70 M578 22 L542 70 M22 338 L58 290 M578 338 L542 290" stroke="#8fb0e2" stroke-width="1.2"/>
+    <rect x="58" y="70" width="484" height="220" fill="#fffdf6"/>
+    <text x="96" y="182" font-family="Ma Shan Zheng, KaiTi, cursive" font-size="92" fill="#24308c">${l.year}</text>
+    <path d="M96 204H400" stroke="#7d84a6" stroke-width="1.4" stroke-dasharray="2 5"/>
+    <text x="98" y="248" font-family="Ma Shan Zheng, KaiTi, cursive" font-size="34" fill="#24308c">${l.title}</text>
+    <text x="98" y="276" font-family="Noto Serif SC, serif" font-size="17" fill="#6a6f86">${l.note}</text>
+    <g transform="rotate(4 470 140)">
+      <rect x="418" y="86" width="104" height="122" fill="#fff" stroke="#ff6b8b" stroke-width="5" stroke-dasharray="6 5"/>
+      <rect x="428" y="96" width="84" height="102" fill="${l.year % 2 ? '#e1ecff' : '#ffe1e8'}"/>
+      <use href="#${l.year % 2 ? 'hog' : 'cat'}" x="438" y="110" width="64" height="60"/>
+    </g>
+  </svg>`;
+  document.getElementById('pile').innerHTML = letters.map((l, i) =>
+    `<li><a class="card" href="${l.href}" style="--r:${i % 2 ? 3 : -2}deg;--d:${200 + i * 180}ms" aria-label="${l.year} 年，${l.title}">${env(l)}${l.isNew ? '<span class="badge">新</span>' : ''}</a></li>`).join('');
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('pile').addEventListener('click', e => {
+    const a = e.target.closest('a.card');
+    if (!a || reduce || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    a.classList.add('go');
+    setTimeout(() => { location.href = a.getAttribute('href'); }, 380);
+  });
+}
+</script>
 </body>
 </html>

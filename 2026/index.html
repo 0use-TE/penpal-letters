@@ -56,6 +56,11 @@ blockquote{margin:6px 0;padding:8px 14px;border-radius:12px;background:#fff4c2;c
 .again{align-self:center;margin-top:10px;min-height:46px;padding:0 24px;border:0;border-radius:23px;background:var(--pink);color:#fff;font:600 16px "Noto Serif SC",serif;cursor:pointer;box-shadow:0 4px 0 #d94a6b}
 .credit{position:absolute;left:0;right:0;bottom:22px;padding:0 24px;text-align:center;font-size:12.5px;line-height:1.5;color:var(--soft)}
 .credit a{color:inherit}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-self:center;margin-top:10px}
+.links .again{margin-top:0}
+a.again{display:inline-flex;align-items:center;text-decoration:none}
+.again.ghost{background:#fff;color:var(--pen);box-shadow:0 4px 0 rgba(36,48,140,.25),inset 0 0 0 2px var(--pen)}
+.again.ghost:active{box-shadow:0 1px 0 rgba(36,48,140,.25),inset 0 0 0 2px var(--pen)}
 .again:active{transform:translateY(3px);box-shadow:0 1px 0 #d94a6b}
 .cover{background:transparent;box-shadow:none;color:var(--pen);align-items:center;text-align:center;gap:12px;overflow:visible}
 .cover h1{margin:0;font-size:clamp(42px,12vw,62px);line-height:1.1;color:var(--pen);text-shadow:3px 3px 0 #fff}
@@ -84,6 +89,8 @@ blockquote{margin:6px 0;padding:8px 14px;border-radius:12px;background:#fff4c2;c
 .bar button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--pen);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 0 rgba(36,48,140,.25)}
 .bar{position:relative}
 .bar .mus{position:absolute;right:0;top:10px;font-size:20px}
+.bar .home{position:absolute;left:0;top:10px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--pen);display:grid;place-items:center;font-size:21px;text-decoration:none;box-shadow:0 4px 0 rgba(36,48,140,.25)}
+.bar .home:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(36,48,140,.25)}
 .bar .mus[aria-pressed=true] span{display:inline-block;animation:spin 2.4s linear infinite}
 .bar .mus[aria-pressed=false]{opacity:.6}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -291,12 +298,13 @@ button:focus-visible,.stage:focus-visible{outline:3px solid var(--pen);outline-o
     <p class="in">祝你新的一年开心！祝你健康！</p>
     <p class="in">也祝你的猫猫健康！</p>
     <div class="sign in"><small>2026年12月7日</small><span class="hand">小王</span></div>
-    <button class="again in" id="again" type="button">再看一遍</button>
+    <div class="links in"><a class="again ghost" href="../2025/">← 去年的信</a><button class="again" id="again" type="button">再看一遍</button></div>
     <p class="credit in">背景音乐：Carefree – Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>)，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
   </section>
 
 </div>
 <nav class="bar" aria-label="翻页">
+  <a class="home" href="../" aria-label="回到信箱">✉</a>
   <button id="prev" type="button" aria-label="上一页">‹</button>
   <span id="count" aria-live="polite">封面</span>
   <button id="next" type="button" aria-label="下一页">›</button>
@@ -474,7 +482,7 @@ button:focus-visible,.stage:focus-visible{outline:3px solid var(--pen);outline-o
   book.addEventListener('pointerup', e => {
     if (!down) return;
     down = false;
-    if (e.target.closest('button')) return;
+    if (e.target.closest('button, a')) return;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); return; }
     if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {

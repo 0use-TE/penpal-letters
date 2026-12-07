@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>朋子的信 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and playful: a reply letter to a friend, written plainly
+   IDEA a sunny desk covered in stickers: the envelope, then a letter-paper booklet decorated with her hedgehog and cat stickers
+   PICTURE the envelope drawn large with a stamp and postmark; tap it, it flips, the flap lifts, the letter slides out
+   COLOUR ribbon-yellow ground in both themes, white paper, navy pen ink, pink, mint and blue sticker colours
+   TYPE Ma Shan Zheng for handwriting + Noto Serif SC for reading
+   LAYOUT one page fills the phone screen with a slim bar under it; doodles drift in the yellow around it */
+:root{color-scheme:light;--bg:#ffd84d;--bg2:#ffc935;--paper:#fff;--ink:#2a3150;--pen:#24308c;--mint:#bfdcd2;--soft:#6a6f86;--pink:#ff6b8b;--blue:#4f74bf}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 20% 15%,#ffe783 0,transparent 45%),radial-gradient(circle at 85% 90%,var(--bg2) 0,transparent 50%),var(--bg);color:var(--ink);font:17px/1.85 "Noto Serif SC","Songti SC","SimSun",serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.hand{font-family:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi",cursive;font-weight:400}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sky svg{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);opacity:.9;animation:drift var(--t,8s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes drift{from{transform:translate(0,0) rotate(var(--r0,-10deg))}to{transform:translate(var(--dx,12px),var(--dy,-18px)) rotate(var(--r1,12deg))}}
+.app{position:relative;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:14px 14px 0}
+.book{position:relative;width:min(100%,560px);height:min(100%,880px);margin:0 auto;align-self:center;perspective:1800px;touch-action:pan-y;user-select:none}
+.page{position:absolute;inset:0;background:var(--paper);border-radius:6px 16px 16px 6px;padding:50px 30px 34px;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:visible;visibility:hidden;transform-origin:left center;backface-visibility:hidden;
+box-shadow:inset 0 0 0 9px var(--paper),inset 0 0 0 11px var(--mint),inset 0 0 0 14px var(--paper),inset 0 0 0 15px var(--mint),6px 8px 0 rgba(36,48,140,.18)}
+.page.on{visibility:visible;z-index:2}
+.page.under{visibility:visible;z-index:1}
+.page.top{z-index:3}
+.page p{margin:0}
+.sprig{position:absolute;bottom:16px;left:16px;width:70px;height:70px;color:var(--mint);transform:rotate(180deg);pointer-events:none}
+.stk{position:absolute;top:-18px;right:-12px;z-index:1;width:62px;height:62px;pointer-events:none;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.12))}
+.page.show .stk{animation:pop .6s .1s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(var(--sr,8deg))}}
+.page:not(.show) .stk{transform:scale(0)}
+.page .stk{transform:rotate(var(--sr,8deg))}
+h2{font-size:clamp(26px,7vw,32px);line-height:1.25;color:var(--pen);margin:0 0 4px}
+blockquote{margin:6px 0;padding:8px 14px;border-radius:12px;background:#fff4c2;color:var(--pen);font-size:22px;line-height:1.6;position:relative}
+.big-hi{font-size:30px;line-height:1.3;color:var(--pen)}
+.item{padding:10px 14px;border-radius:14px;background:#f3f8ff}
+.item:nth-of-type(even){background:#fff0f4}
+.item b{display:inline-block;font-size:24px;line-height:1.3;color:var(--pen);margin-right:4px}
+.tip{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:14px;color:var(--soft)}
+.tip span{display:inline-block;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.photo{align-self:center;display:flex;flex-direction:column;align-items:center;max-width:100%;background:#fff;padding:8px 8px 2px;box-shadow:0 3px 12px rgba(0,0,0,.18);position:relative;transform:rotate(var(--r,-1.4deg))}
+.photo::before{content:"";position:absolute;top:-11px;left:50%;width:80px;height:22px;margin-left:-40px;background:var(--tape,rgba(255,216,77,.8));transform:rotate(-4deg)}
+.photo img{display:block;width:auto;height:auto;max-width:100%;max-height:46vh;max-height:46dvh;border-radius:2px}
+.photo.big img{max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px)}
+.photo figcaption{font-family:"Ma Shan Zheng","Kaiti SC","KaiTi",cursive;color:var(--pen);font-size:19px;line-height:1.5;padding:4px 4px 2px;text-align:center}
+.sign{text-align:right;color:var(--pen)}
+.sign small{display:block;font-size:15px;color:var(--soft)}
+.sign .hand{display:block;font-size:36px;line-height:1.3}
+.again{align-self:center;margin-top:10px;min-height:46px;padding:0 24px;border:0;border-radius:23px;background:var(--pink);color:#fff;font:600 16px "Noto Serif SC",serif;cursor:pointer;box-shadow:0 4px 0 #d94a6b}
+.credit{position:absolute;left:0;right:0;bottom:22px;padding:0 24px;text-align:center;font-size:12.5px;line-height:1.5;color:var(--soft)}
+.credit a{color:inherit}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-self:center;margin-top:10px}
+.links .again{margin-top:0}
+a.again{display:inline-flex;align-items:center;text-decoration:none}
+.again.ghost{background:#fff;color:var(--pen);box-shadow:0 4px 0 rgba(36,48,140,.25),inset 0 0 0 2px var(--pen)}
+.again.ghost:active{box-shadow:0 1px 0 rgba(36,48,140,.25),inset 0 0 0 2px var(--pen)}
+.again:active{transform:translateY(3px);box-shadow:0 1px 0 #d94a6b}
+.cover{background:transparent;box-shadow:none;color:var(--pen);align-items:center;text-align:center;gap:12px;overflow:visible}
+.cover h1{margin:0;font-size:clamp(42px,12vw,62px);line-height:1.1;color:var(--pen);text-shadow:3px 3px 0 #fff}
+.cover h1 span{display:inline-block;animation:wob 2.4s ease-in-out infinite}
+.cover h1 span:nth-child(2){animation-delay:.3s}
+@keyframes wob{50%{transform:rotate(-3deg) translateY(-3px)}}
+.cover .sub{display:inline-block;padding:4px 16px;border-radius:20px;background:#fff;font-size:15px;transform:rotate(-2deg);box-shadow:2px 3px 0 rgba(36,48,140,.15)}
+.stage{position:relative;width:min(100%,440px);aspect-ratio:600/360;margin:84px 0 8px;perspective:1200px;cursor:pointer}
+.env{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(6px 8px 0 rgba(36,48,140,.18))}
+.face svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.back{transform:rotateY(180deg)}
+.sheet{position:absolute;left:7%;right:7%;top:5%;height:88%;z-index:1;background:#fff;border-radius:3px;padding:12% 12% 0;box-shadow:inset 0 0 0 7px #fff,inset 0 0 0 8px #bfdcd2;transition:transform .75s cubic-bezier(.3,1.3,.4,1)}
+.sheet i{display:block;height:2px;margin:9% 0;background:#cfd6ec}
+.sheet i:nth-child(2){width:80%}.sheet i:nth-child(4){width:60%}
+.pocket{z-index:2}
+.flap{position:absolute;left:0;top:0;width:100%;height:56%;z-index:3;transform-origin:top center;transition:transform .55s ease-in-out,z-index 0s .28s}
+.stage.flip .env{transform:rotateY(180deg)}
+.stage.open .flap{transform:perspective(700px) rotateX(180deg);z-index:0}
+.stage.out .sheet{transform:translateY(-64%)}
+.stage:not(.flip) .env{animation:bob 2.2s ease-in-out .6s infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-8px) rotate(-2deg)}60%{transform:translateY(-2px) rotate(1.5deg)}}
+.open-btn{min-height:50px;padding:0 36px;border:0;border-radius:25px;background:var(--pen);color:#fff;font:600 18px/1 "Noto Serif SC",serif;cursor:pointer;box-shadow:0 5px 0 #141c5c}
+.open-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #141c5c}
+.bar{display:flex;justify-content:center;align-items:center;gap:20px;padding:10px 0 max(14px,env(safe-area-inset-bottom));color:var(--pen)}
+.bar button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--pen);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 0 rgba(36,48,140,.25)}
+.bar{position:relative}
+.bar .mus{position:absolute;right:0;top:10px;font-size:20px}
+.bar .home{position:absolute;left:0;top:10px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--pen);display:grid;place-items:center;font-size:21px;text-decoration:none;box-shadow:0 4px 0 rgba(36,48,140,.25)}
+.bar .home:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(36,48,140,.25)}
+.bar .mus[aria-pressed=true] span{display:inline-block;animation:spin 2.4s linear infinite}
+.bar .mus[aria-pressed=false]{opacity:.6}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar button:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 rgba(36,48,140,.25)}
+#count{min-width:6em;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+button:focus-visible,.stage:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.fx svg{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px}
+.page .in{opacity:0}
+.page.show .in{animation:up .6s var(--d,0ms) cubic-bezier(.3,1.4,.5,1) both}
+.page.show blockquote.in{animation:write 1.5s var(--d,0ms) linear both}
+.page.show .photo.in{animation:drop .8s var(--d,0ms) cubic-bezier(.2,.8,.3,1.35) both}
+.page.show .sign.in .hand{animation:write 1.2s calc(var(--d,0ms) + 200ms) linear both}
+@keyframes up{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes write{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-9deg) scale(1.08)}to{opacity:1;transform:rotate(var(--r,-1.4deg))}}
+@media(max-width:400px){.page{padding:48px 22px 30px}body{font-size:16.5px}.stk{width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){.page .in,.page.show .in,.page.show .sign.in .hand,.page.show .stk,.sky svg,.cover h1 span,.tip span{animation:none;opacity:1}.env,.sheet,.flap{transition:none}.stage:not(.flip) .env{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 20 10"><path d="M0 5 Q10 -3 20 5 Q10 13 0 5Z" fill="currentColor"/></symbol>
+    <symbol id="sprig" viewBox="0 0 100 100">
+      <path d="M8 92 Q40 60 92 10" fill="none" stroke="currentColor" stroke-width="2"/>
+      <use href="#leaf" x="22" y="64" width="20" height="10" transform="rotate(-70 32 69)"/>
+      <use href="#leaf" x="30" y="72" width="20" height="10" transform="rotate(10 40 77)"/>
+      <use href="#leaf" x="44" y="44" width="18" height="9" transform="rotate(-75 53 48)"/>
+      <use href="#leaf" x="52" y="54" width="18" height="9" transform="rotate(5 61 58)"/>
+      <use href="#leaf" x="64" y="26" width="16" height="8" transform="rotate(-80 72 30)"/>
+      <use href="#leaf" x="72" y="34" width="16" height="8" transform="rotate(0 80 38)"/>
+      <circle cx="92" cy="10" r="4" fill="currentColor"/>
+    </symbol>
+    <symbol id="hog" viewBox="0 0 64 62">
+      <g id="hogSpikes" fill="#8b5e3c" stroke="#8b5e3c" stroke-width="3" stroke-linejoin="round"></g>
+      <circle cx="32" cy="32" r="22" fill="#9c6b47"/>
+      <ellipse cx="24" cy="56" rx="6" ry="4" fill="#7d5235"/><ellipse cx="40" cy="56" rx="6" ry="4" fill="#7d5235"/>
+      <circle cx="17" cy="25" r="4.5" fill="#f7e1c1"/><circle cx="47" cy="25" r="4.5" fill="#f7e1c1"/>
+      <circle cx="17" cy="25" r="2.2" fill="#f5b5bd"/><circle cx="47" cy="25" r="2.2" fill="#f5b5bd"/>
+      <ellipse cx="32" cy="39" rx="18" ry="15" fill="#f7e1c1"/>
+      <path d="M22 26 Q32 20 42 26 Q32 30 22 26Z" fill="#f7e1c1"/>
+      <ellipse cx="24.5" cy="37" rx="4.2" ry="5.2" fill="#2a2230"/><ellipse cx="39.5" cy="37" rx="4.2" ry="5.2" fill="#2a2230"/>
+      <circle cx="26" cy="35" r="1.8" fill="#fff"/><circle cx="41" cy="35" r="1.8" fill="#fff"/>
+      <circle cx="23.3" cy="39.5" r=".9" fill="#fff"/><circle cx="38.3" cy="39.5" r=".9" fill="#fff"/>
+      <ellipse cx="18" cy="44" rx="4" ry="2.5" fill="#ff9aa8" opacity=".75"/><ellipse cx="46" cy="44" rx="4" ry="2.5" fill="#ff9aa8" opacity=".75"/>
+      <ellipse cx="32" cy="43" rx="2.8" ry="2.1" fill="#3a2a2a"/>
+      <path d="M29.5 46.5 q1.3 1.6 2.5 0 q1.2 1.6 2.5 0" fill="none" stroke="#8a5a36" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cat" viewBox="0 0 64 60">
+      <path d="M9 30 Q4 8 11 4 Q20 7 27 17Z" fill="#e0a86e"/><path d="M55 30 Q60 8 53 4 Q44 7 37 17Z" fill="#e0a86e"/>
+      <path d="M12 22 Q10 11 13 8 Q19 11 22 16Z" fill="#ffc2c8"/><path d="M52 22 Q54 11 51 8 Q45 11 42 16Z" fill="#ffc2c8"/>
+      <ellipse cx="11" cy="43" rx="8" ry="7" fill="#f2cc9c"/><ellipse cx="53" cy="43" rx="8" ry="7" fill="#f2cc9c"/>
+      <ellipse cx="32" cy="37" rx="24" ry="21" fill="#f2cc9c"/>
+      <path d="M25 18 Q29 8 32 16 Q35 8 39 18Z" fill="#f2cc9c"/>
+      <path d="M28 20 q1 4 0 7 M32 19 v8 M36 20 q-1 4 0 7" stroke="#d3955a" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <ellipse cx="22" cy="38" rx="5.6" ry="6.6" fill="#3a8a63"/><ellipse cx="42" cy="38" rx="5.6" ry="6.6" fill="#3a8a63"/>
+      <ellipse cx="22" cy="38.5" rx="3.4" ry="4.6" fill="#1f2a24"/><ellipse cx="42" cy="38.5" rx="3.4" ry="4.6" fill="#1f2a24"/>
+      <circle cx="24" cy="35.5" r="2" fill="#fff"/><circle cx="44" cy="35.5" r="2" fill="#fff"/>
+      <circle cx="20.5" cy="41" r="1" fill="#fff"/><circle cx="40.5" cy="41" r="1" fill="#fff"/>
+      <ellipse cx="14.5" cy="46" rx="4.5" ry="2.8" fill="#ff9aa8" opacity=".75"/><ellipse cx="49.5" cy="46" rx="4.5" ry="2.8" fill="#ff9aa8" opacity=".75"/>
+      <path d="M30.3 44 h3.4 l-1.7 2z" fill="#ff8a9c"/>
+      <path d="M28 47.5 q2 2.6 4 0 q2 2.6 4 0" stroke="#8a5a36" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M3 44 l8 1 M4 49 l8 -1.5 M61 44 l-8 1 M60 49 l-8 -1.5" stroke="#c89a6a" stroke-width="1.1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="fish" viewBox="0 0 40 20"><path d="M2 10 Q14 0 28 10 Q14 20 2 10Z" fill="#3a5a9c"/><path d="M27 10 L38 3 L38 17Z" fill="#3a5a9c"/><circle cx="9" cy="9" r="1.6" fill="#fff"/><path d="M14 6 v8 M18 6 v8" stroke="#8fb0e2" stroke-width="1.2"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 22"><path d="M12 21 C-6 9 4 -2 12 5 C20 -2 30 9 12 21Z" fill="#ff6b8b"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 1 L15 9 L23 9 L16.5 14 L19 22 L12 17 L5 22 L7.5 14 L1 9 L9 9Z" fill="#fff" stroke="#24308c" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="5" fill="#24308c"/><circle cx="5" cy="9" r="2.6" fill="#24308c"/><circle cx="10" cy="5" r="2.6" fill="#24308c"/><circle cx="15" cy="5" r="2.6" fill="#24308c"/><circle cx="20" cy="9" r="2.6" fill="#24308c"/></symbol>
+    <pattern id="xs" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M2 2 L6 6 M6 2 L2 6" stroke="#4f74bf" stroke-width="1.1" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="wv" width="14" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 6 Q3.5 0 7 6 Q10.5 0 14 6" fill="none" stroke="#8fb0e2" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<div class="app">
+<div class="book" id="book">
+
+  <section class="page cover on show">
+    <h1 class="hand"><span>给朋子的</span><span>信</span></h1>
+    <p class="sub">写在与白井认识的第四年 · 2025</p>
+    <div class="stage" id="stage" role="button" tabindex="0" aria-label="拆开信封">
+      <div class="env">
+        <div class="face front">
+          <svg viewBox="0 0 600 360" aria-hidden="true">
+            <rect width="600" height="360" rx="10" fill="#fbf6e6"/>
+            <path fill-rule="evenodd" fill="url(#xs)" d="M22 22H578V338H22Z M58 70H542V290H58Z"/>
+            <rect x="22" y="22" width="556" height="14" fill="url(#wv)"/>
+            <rect x="22" y="324" width="556" height="14" fill="url(#wv)"/>
+            <path d="M22 22 L58 70 M578 22 L542 70 M22 338 L58 290 M578 338 L542 290" stroke="#8fb0e2" stroke-width="1.2"/>
+            <rect x="58" y="70" width="484" height="220" fill="#fffdf6"/>
+            <path d="M100 176H380 M100 250H380" stroke="#7d84a6" stroke-width="1.4" stroke-dasharray="2 5"/>
+            <text x="112" y="164" font-family="Ma Shan Zheng, KaiTi, cursive" font-size="22" fill="#6a6f86">寄给</text>
+            <text x="150" y="236" font-family="Ma Shan Zheng, KaiTi, cursive" font-size="50" fill="#24308c">白井朋子</text>
+            <text x="370" y="276" text-anchor="end" font-family="Ma Shan Zheng, KaiTi, cursive" font-size="20" fill="#6a6f86">小王 寄</text>
+            <g transform="rotate(4 470 140)">
+              <rect x="418" y="86" width="104" height="122" fill="#fff" stroke="#ff6b8b" stroke-width="5" stroke-dasharray="6 5"/>
+              <rect x="428" y="96" width="84" height="102" fill="#ffe1e8"/>
+              <use href="#cat" x="438" y="110" width="64" height="60"/>
+              <text x="470" y="190" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="12" font-weight="600" fill="#24308c">中国邮政</text>
+            </g>
+            <g opacity=".55" stroke="#24308c" fill="none" stroke-width="2">
+              <circle cx="410" cy="200" r="36"/><circle cx="410" cy="200" r="29"/>
+              <path d="M446 188 q12 -8 24 0 t24 0 t24 0 M446 200 q12 -8 24 0 t24 0 t24 0 M446 212 q12 -8 24 0 t24 0 t24 0"/>
+            </g>
+            <text x="410" y="197" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="10" font-weight="600" fill="#24308c" opacity=".6">CHINA</text>
+            <text x="410" y="211" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="9" fill="#24308c" opacity=".6">2025.12</text>
+          </svg>
+        </div>
+        <div class="face back">
+          <div class="sheet"><i></i><i></i><i></i><i></i></div>
+          <svg class="pocket" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 L300 190 L600 0 V350 Q600 360 590 360 H10 Q0 360 0 350Z" fill="#f4ecd6"/>
+            <path d="M0 360 L250 160 M600 360 L350 160" stroke="#dcd0b2" stroke-width="2"/>
+            <rect x="22" y="324" width="556" height="14" fill="url(#wv)"/>
+          </svg>
+          <svg class="flap" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 H600 L318 188 Q300 200 282 188Z" fill="#fbf6e6" stroke="#dcd0b2" stroke-width="2"/>
+            <path d="M300 196 C276 180 286 160 300 170 C314 160 324 180 300 196Z" fill="#ff6b8b"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <button class="open-btn" id="openBtn" type="button">拆开 ♥</button>
+  </section>
+
+  <section class="page">
+    <p class="hand in big-hi">朋子：</p>
+    <p class="in">你好！谢谢你的生日礼物！</p>
+    <p class="in">今天我收到了你的礼物：小刺猬钥匙扣、水杯，还有你的信。信还没有打开，我就觉得沉甸甸的。</p>
+    <p class="in">我好开心啊！</p>
+    <p class="tip in">轻点右边，或者向左滑 <span>→</span></p>
+  </section>
+
+  <section class="page">
+    <div class="item in"><b class="hand">钥匙扣：</b>小刺猬憨憨的，圆圆的，特别像我们家肉嘟嘟的 Code！</div>
+    <figure class="photo big in" style="--r:-1.6deg"><img src="img/keychain.jpg" alt="手里拿着刺绣小刺猬钥匙扣" width="900" height="1200"><figcaption>小刺猬钥匙扣</figcaption></figure>
+  </section>
+
+  <section class="page">
+    <div class="item in"><b class="hand">水杯：</b>透明的，透亮透亮的。就像我们的友谊，简简单单，干干净净。</div>
+    <figure class="photo big in" style="--r:1.4deg"><img src="img/bottle.jpg" alt="手里拿着透明的水杯" width="900" height="1200"><figcaption>你送的水杯</figcaption></figure>
+  </section>
+
+  <section class="page">
+    <div class="item in"><b class="hand">信：</b>现在大家都习惯发微信，但是你一笔一画写信给我。我发现你的汉字越来越漂亮了。</div>
+    <figure class="photo big in" style="--r:-1.2deg"><img src="img/envelope.jpg" alt="薄荷绿的信封和 LOFT 的礼物袋" width="1200" height="900"><figcaption>最重要的信封 ♥</figcaption></figure>
+  </section>
+
+  <section class="page">
+    <h2 class="hand in">我们是怎么认识的</h2>
+    <p class="in">高二的时候，我的英语不太好，所以我开始学日语。</p>
+    <p class="in">我想和日本人聊天，看看真正的日本生活。姐姐让我下载了 HelloTalk。在那里，我认识了想学中文的你。</p>
+  </section>
+
+  <section class="page">
+    <p class="in">刚开始，我的日语不好，说话特别紧张。你总是很耐心，等我把话说完。</p>
+    <p class="in">你教我日语助词，帮我改发音。我教你“把”字句，帮你练四个声调。</p>
+    <p class="in">我们就这样互相改作业，互相鼓励。</p>
+  </section>
+
+  <section class="page">
+    <figure class="photo big in" style="--r:-1deg"><img src="img/diary-1.jpg" alt="2022年12月7日，用日语手写的笔记本一页" width="1125" height="1500"><figcaption>2022年12月7日</figcaption></figure>
+  </section>
+  <section class="page">
+    <figure class="photo big in" style="--r:1deg"><img src="img/diary-2.jpg" alt="2022年12月28日，用日语手写的笔记本一页" width="1125" height="1500"><figcaption>2022年12月28日</figcaption></figure>
+  </section>
+
+  <section class="page">
+    <p class="in">后来，我的高考日语考得非常好！你也通过了 HSK！</p>
+    <p class="in">我们都考得很好。一起进步的感觉，真的特别棒！</p>
+  </section>
+
+  <section class="page">
+    <p class="in">现在，我是大三的学生了。生活一直在变，但是我们的联系从来没有断过。</p>
+    <p class="in">你生日的时候，我选了很久，送了你一个皮包。看到照片里你背着包，笑得那么开心，我觉得选了那么久，都值得。</p>
+  </section>
+
+  <section class="page">
+    <p class="in">四年了。我们从屏幕两边的陌生人，变成了什么都可以聊的好朋友。</p>
+    <p class="in">学日语，让我看到了更大的世界。遇见你，是我最幸运的事。</p>
+  </section>
+
+  <section class="page">
+    <p class="in">谢谢你的礼物，也谢谢你陪我走过这四年。</p>
+    <p class="in">我们要一直一起努力，一起进步呀！</p>
+    <div class="sign in"><small>2025年12月25日</small><span class="hand">小王</span></div>
+    <div class="links in"><a class="again" href="../2026/">看今年的信 →</a><button class="again ghost" id="again" type="button">再看一遍</button></div>
+    <p class="credit in">背景音乐：Carefree – Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>)，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  </section>
+
+</div>
+<nav class="bar" aria-label="翻页">
+  <a class="home" href="../" aria-label="回到信箱">✉</a>
+  <button id="prev" type="button" aria-label="上一页">‹</button>
+  <span id="count" aria-live="polite">封面</span>
+  <button id="next" type="button" aria-label="下一页">›</button>
+  <button class="mus" id="mus" type="button" aria-label="背景音乐" aria-pressed="false"><span>♪</span></button>
+</nav>
+</div>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<audio id="bgm" src="../2026/music/carefree.mp3?v=2" loop preload="none"></audio>
+
+<script>
+{
+  const book = document.getElementById('book');
+  const pages = [...book.querySelectorAll('.page')];
+  const stage = document.getElementById('stage');
+  const count = document.getElementById('count');
+  const prevB = document.getElementById('prev');
+  const nextB = document.getElementById('next');
+  const fx = document.getElementById('fx');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = pages.length;
+  let cur = 0, busy = false, opening = false;
+
+  const spikes = [];
+  for (let a = -200; a <= 20; a += 20) {
+    const p = (deg, r) => { const t = deg * Math.PI / 180; return (32 + Math.cos(t) * r).toFixed(1) + ',' + (32 + Math.sin(t) * r).toFixed(1); };
+    spikes.push(`<polygon points="${p(a - 11, 19)} ${p(a, 29)} ${p(a + 11, 19)}"/>`);
+  }
+  document.getElementById('hogSpikes').innerHTML = spikes.join('');
+
+  const doodles = [['heart',7,12,26],['star',84,8,30],['fish',6,58,40],['paw',88,42,24],['star',14,88,22],['heart',90,76,22],['hog',78,92,46],['fish',46,3,30],['paw',3,34,22],['cat',4,74,38],['heart',60,96,18],['star',94,24,18]];
+  document.getElementById('sky').innerHTML = doodles.map(([id, x, y, s], i) =>
+    `<svg style="--x:${x}%;--y:${y}%;--s:${s}px;--t:${6 + (i % 4) * 1.5}s;--dl:${-i * 0.7}s;--dx:${i % 2 ? 14 : -12}px;--dy:${i % 3 ? -16 : 12}px;--r0:${-12 + i * 3}deg;--r1:${10 - i * 2}deg"><use href="#${id}"/></svg>`).join('');
+
+  const stickers = ['heart', 'hog', 'cat', 'fish', 'star', 'paw'];
+  const tapes = ['rgba(255,216,77,.85)', 'rgba(159,224,201,.85)', 'rgba(255,179,196,.85)', 'rgba(169,200,255,.85)'];
+  pages.slice(1).forEach((p, k) => {
+    const id = stickers[k % stickers.length];
+    p.insertAdjacentHTML('afterbegin', `<svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg><svg class="stk" style="--sr:${k % 2 ? -10 : 9}deg" aria-hidden="true"><use href="#${id}"/></svg>`);
+    p.querySelectorAll('.photo').forEach(f => f.style.setProperty('--tape', tapes[k % tapes.length]));
+    [...p.querySelectorAll('.in')].forEach((el, i) => el.style.setProperty('--d', (180 + i * 160) + 'ms'));
+  });
+
+  const burst = (x, y, n, kinds, spread) => {
+    if (reduce) return;
+    for (let i = 0; i < n; i++) {
+      const id = kinds[i % kinds.length];
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.innerHTML = `<use href="#${id}"/>`;
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      fx.appendChild(s);
+      const a = Math.random() * Math.PI * 2, d = spread * (0.5 + Math.random() * 0.6);
+      const dx = Math.cos(a) * d, dy = Math.sin(a) * d - spread * 0.4;
+      s.animate([
+        {transform: 'translate(0,0) scale(.3) rotate(0deg)', opacity: 1},
+        {transform: `translate(${dx}px,${dy}px) scale(1) rotate(${(Math.random() - .5) * 120}deg)`, opacity: 1, offset: .6},
+        {transform: `translate(${dx}px,${dy + spread * 0.5}px) scale(.8) rotate(${(Math.random() - .5) * 200}deg)`, opacity: 0}
+      ], {duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.4,1)'}).finished.then(() => s.remove());
+    }
+  };
+
+  const confetti = () => {
+    if (reduce) return;
+    const r = book.getBoundingClientRect();
+    for (let i = 0; i < 26; i++) setTimeout(() => burst(r.left + Math.random() * r.width, r.top + 40, 1, [['heart', 'star', 'fish', 'paw'][i % 4]], 160), i * 60);
+  };
+
+  const ui = () => {
+    count.textContent = cur === 0 ? '封面' : `第 ${cur} / ${N - 1} 页`;
+    prevB.disabled = cur === 0;
+    nextB.disabled = cur === N - 1;
+  };
+
+  const fit = p => {
+    const img = p.querySelector('.photo img');
+    if (!img) return;
+    img.style.maxHeight = '';
+    const cs = getComputedStyle(p);
+    const kids = [...p.children].filter(c => getComputedStyle(c).position !== 'absolute');
+    const used = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.rowGap || 0) * (kids.length - 1) + kids.reduce((s, c) => s + c.getBoundingClientRect().height, 0);
+    const over = used + 16 - p.clientHeight;
+    if (over > 0) img.style.maxHeight = Math.max(120, img.offsetHeight - over) + 'px';
+  };
+  pages.forEach(p => p.querySelectorAll('.photo img').forEach(img => img.addEventListener('load', () => { if (p.classList.contains('on') || p.classList.contains('under')) fit(p); })));
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => fit(pages[cur]), 120); });
+
+  const finish = (a, b, n) => {
+    a.classList.remove('on', 'show', 'under', 'top');
+    b.classList.remove('under', 'top');
+    b.classList.add('on');
+    fit(b);
+    void b.offsetWidth;
+    b.classList.add('show');
+    cur = n; busy = false; ui();
+    if (n === 0) stage.classList.remove('flip', 'open', 'out');
+    if (n === N - 1) setTimeout(confetti, 500);
+  };
+
+  const goTo = n => {
+    if (busy || n < 0 || n >= N || n === cur) return;
+    busy = true;
+    const a = pages[cur], b = pages[n], fwd = n > cur;
+    b.classList.remove('show');
+    if (reduce) { finish(a, b, n); return; }
+    const opts = {duration: 760, easing: 'cubic-bezier(.5,0,.2,1.15)'};
+    if (cur === 0 || n === 0) {
+      b.classList.add('under');
+      a.classList.add('top');
+      a.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'scale(.9) translateY(30px) rotate(-4deg)'}], {duration: 420, easing: 'ease-in', fill: 'forwards'})
+        .finished.then(() => {
+          a.classList.remove('top');
+          b.animate([{opacity: 0, transform: 'scale(.85) rotate(3deg)'}, {opacity: 1, transform: 'scale(1.03) rotate(-1deg)', offset: .7}, {opacity: 1, transform: 'none'}], {duration: 560, easing: 'ease-out'});
+          a.getAnimations().forEach(x => x.cancel());
+          finish(a, b, n);
+        });
+    } else if (fwd) {
+      b.classList.add('under');
+      a.classList.add('top');
+      a.animate([{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-12deg) translateY(-6px)', offset: .15}, {transform: 'rotateY(-106deg)'}], opts).finished.then(() => finish(a, b, n));
+    } else {
+      a.classList.add('under');
+      b.classList.add('top');
+      b.animate([{transform: 'rotateY(-106deg)'}, {transform: 'rotateY(4deg)', offset: .85}, {transform: 'rotateY(0deg)'}], opts).finished.then(() => finish(a, b, n));
+    }
+  };
+
+  /* background music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0 */
+  const musB = document.getElementById('mus');
+  const bgm = document.getElementById('bgm');
+  const music = {on: false, userOff: false};
+  bgm.volume = 0.45;
+  const setOn = v => { music.on = v; musB.setAttribute('aria-pressed', v ? 'true' : 'false'); };
+  const startMusic = () => {
+    setOn(true);
+    const p = bgm.play();
+    if (p && p.catch) p.catch(() => setOn(false));
+  };
+  const stopMusic = () => { bgm.pause(); setOn(false); };
+  musB.addEventListener('click', () => { if (music.on) { music.userOff = true; stopMusic(); } else { music.userOff = false; startMusic(); } });
+  document.addEventListener('visibilitychange', () => {
+    if (!music.on) return;
+    if (document.hidden) bgm.pause(); else bgm.play().catch(() => {});
+  });
+
+  const openEnvelope = () => {
+    if (opening || busy || cur !== 0) return;
+    if (!music.on && !music.userOff) startMusic();
+    if (reduce) { goTo(1); return; }
+    opening = true;
+    stage.classList.add('flip');
+    setTimeout(() => stage.classList.add('open'), 850);
+    setTimeout(() => {
+      stage.classList.add('out');
+      const r = stage.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height * 0.2, 14, ['heart', 'star', 'heart', 'paw'], 120);
+    }, 1400);
+    setTimeout(() => { opening = false; goTo(1); }, 2300);
+  };
+
+  const next = () => cur === 0 ? openEnvelope() : goTo(cur + 1);
+  const prev = () => goTo(cur - 1);
+
+  document.getElementById('openBtn').addEventListener('click', e => { e.stopPropagation(); openEnvelope(); });
+  document.getElementById('again').addEventListener('click', e => { e.stopPropagation(); goTo(0); });
+  nextB.addEventListener('click', next);
+  prevB.addEventListener('click', prev);
+  stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); } });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+  });
+
+  let sx = 0, sy = 0, down = false;
+  book.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sy = e.clientY; });
+  book.addEventListener('pointerup', e => {
+    if (!down) return;
+    down = false;
+    if (e.target.closest('button, a')) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); return; }
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+      burst(e.clientX, e.clientY, 5, ['heart', 'star'], 46);
+      if (cur === 0) { openEnvelope(); return; }
+      const r = book.getBoundingClientRect();
+      e.clientX - r.left < r.width * 0.3 ? prev() : next();
+    }
+  });
+  book.addEventListener('pointercancel', () => { down = false; });
+
+  ui();
+}
+</script>
+</body>
+</html>
