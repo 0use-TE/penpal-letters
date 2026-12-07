@@ -25,7 +25,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html favicon.svg favicon.ico favicon-32.png apple-touch-icon.png _site/
           for d in 20[0-9][0-9]; do [ -d "$d" ] && cp -r "$d" _site/; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
