@@ -16,6 +16,10 @@
 
 - [2026](2026/)：给朋子的回信
 
+## 背景音乐
+
+「Carefree」Kevin MacLeod（[incompetech.com](https://incompetech.com)），使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。
+
 ## 最后
 
 谢谢你，朋子。友谊不变。
